@@ -1,0 +1,209 @@
+:root {
+    --primary: #00ff66; /* สีเขียวเรืองแสงแบบสนามกีฬาร์อีน่า */
+    --bg-dark: #0f172a; /* สีน้ำเงินเข้มสปอร์ต */
+    --card-bg: #1e293b;
+    --text: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ----------------------------------------------------
+   [ปรับปรุง] เปลี่ยนจากกล่องมือถือ ให้ขยายเต็มหน้าจอคอมพิวเตอร์โน้ตบุ๊ก
+---------------------------------------------------- */
+.phone-container {
+    width: 100%;
+    max-width: 100%;       /* ขยายเต็มความกว้างจอคอม */
+    height: 100vh;         /* ขยายเต็มความสูงจอคอม */
+    background-color: var(--card-bg);
+    border: none;          /* ลบเส้นขอบหนาแบบมือถือออก */
+    border-radius: 0px;    /* ลบมุมโค้งมนออกเพื่อให้แนบชิดขอบจอ */
+    box-shadow: none;      /* ลบเงาออก */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* หน้าแอปเลื่อนสไลด์ */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease-in-out;
+    padding: 40px;         /* เพิ่มพื้นที่ขอบรอบๆ บนจอคอม */
+}
+
+/* ----------------------------------------------------
+   [ปรับปรุง] PAGE 1: หน้าแรกเข้าสู่ระบบ (จัดตำแหน่งให้อยู่ตรงกลางจอคอมพอดี)
+---------------------------------------------------- */
+#page1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* จัดเนื้อหาให้อยู่ตรงกลางแนวดิ่ง ไม่แยกกระจายบนล่าง */
+    align-items: center;     /* จัดเนื้อหาให้อยู่ตรงกลางแนวนอน */
+    gap: 30px;               /* สร้างระยะห่างที่สมดุลระหว่างหัวข้อ กล่องข้อความ และปุ่ม */
+    background: radial-gradient(circle at center, #1e3a1e 0%, var(--bg-dark) 100%);
+    z-index: 2;
+}
+
+.stadium-header {
+    text-align: center;
+    margin-top: 0;           /* ลบระยะขอบบนออกเพื่อให้ระบบจัดกึ่งกลางทำงานสมบูรณ์ */
+}
+
+.stadium-header h1 {
+    font-size: 3rem;         /* ขยายขนาดหัวข้อให้เด่นขึ้นบนจอโน้ตบุ๊ก */
+    color: var(--primary);
+    text-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.stadium-header p {
+    color: #94a3b8;
+    margin-top: 12px;
+    font-size: 1.1rem;
+}
+
+.stadium-visual {
+    width: 180px;
+    height: 180px;
+    border: 4px dashed var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 20px rgba(0, 255, 102, 0.2);
+}
+
+.stadium-visual span {
+    font-size: 3.5rem;
+}
+
+/* ----------------------------------------------------
+   [ปรับปรุง] ปุ่มทั้งหมด (จำกัดขนาดไม่ให้ยาวเฟื้อยทะลุจอคอม)
+---------------------------------------------------- */
+.btn {
+    background-color: var(--primary);
+    color: #000;
+    border: none;
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 360px;       /* ล็อกความกว้างปุ่มให้พอดีสายตา ไม่ยาวตามจอคอม */
+    margin: 10px auto 0 auto;/* จัดให้อยู่กึ่งกลางหน้าจอ */
+    transition: all 0.2s;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+    text-align: center;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.7);
+}
+
+/* ----------------------------------------------------
+   PAGE 2: หน้าแผนที่และแชท
+---------------------------------------------------- */
+#page2 {
+    transform: translateX(100%);
+    z-index: 1;
+    padding: 0;             /* หน้า 2 ให้เนื้อหาแนบชิดขอบจอคอมเพื่อความเต็มตา */
+}
+
+/* ส่วนแสดงผลแผนที่ Leaflet Map */
+#map {
+    width: 100%;
+    height: 50vh;           /* ปรับให้แผนที่กินพื้นที่ครึ่งบนของจอโน้ตบุ๊ก (50%) */
+    background-color: #242f3e;
+}
+
+/* ส่วนควบคุมเนื้อหาแชทด้านล่าง */
+.app-content {
+    height: 50vh;          /* ส่วนแชทกินพื้นที่ครึ่งล่างของจอโน้ตบุ๊ก (50%) */
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-dark);
+}
+
+/* ----------------------------------------------------
+   [ปรับปรุง] ช่องกรอกข้อมูล (อีเมลหน้าแรก / ข้อความแชท)
+---------------------------------------------------- */
+.chat-input {
+    flex-grow: 1;
+    max-width: 450px;       /* ล็อกไม่ให้ช่องกรอกขยายกว้างเกินไปจนพิมพ์ยาก */
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 50px;
+    padding: 14px 24px;
+    color: #fff;
+    outline: none;
+    font-size: 1rem;
+}
+
+.chat-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+}
+
+/* ปุ่มส่งข้อความแชท */
+.btn-send {
+    background: var(--primary);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    transition: transform 0.2s;
+}
+
+.btn-send:hover {
+    transform: scale(1.1);
+}
+
+/* ปุ่มย้อนกลับ (จะลอยอยู่มุมบนซ้ายของจอคอมอย่างสวยงาม) */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 1000;          /* มั่นใจได้ว่าจะลอยอยู่เหนือแผนที่เสมอ */
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}

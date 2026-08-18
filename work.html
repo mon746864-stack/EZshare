@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadium Location Share & Chat</title>
+    <!-- Leaflet CSS (ระบบแผนที่มาตรฐาน) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- ลิงก์เชื่อมโยงไปยังไฟล์สไตล์ตกแต่งหน้าจอ -->
+    <link rel="stylesheet" href="work.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <!-- PAGE 1: หน้าแรก ล็อกอินด้วยอีเมล -->
+        <div class="page" id="page1">
+            <div class="stadium-header">
+                <h1>Arena Share</h1>
+                <p>แชร์พิกัดและแชทกับเพื่อนด้วยอีเมล</p>
+            </div>
+
+            <!-- ฟอร์มกรอกอีเมล (กำหนด ID สะอาดตรงกับสคริปต์) -->
+            <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <input type="email" id="my-email-input" class="chat-input" placeholder="📧 ใส่อีเมลของคุณ..." style="text-align: center; width: 85%;">
+                <input type="email" id="friend-email-input" class="chat-input" placeholder="👥 ใส่อีเมลของเพื่อนที่ต้องการเจอ..." style="text-align: center; width: 85%;">
+            </div>
+
+            <div class="stadium-visual">
+                <span>🏟️</span>
+            </div>
+
+            <button class="btn" onclick="goToApp()">เชื่อมต่อและเข้าสู่สนาม</button>
+        </div>
+
+        <!-- PAGE 2: หน้าจอระบบแผนที่และกล่องแชทด้านใน -->
+        <div class="page" id="page2">
+            <button class="back-btn" onclick="goBack()">⬅ กลับ</button>
+            
+            <!-- กรอบแสดงแผนที่เมืองด้านบน -->
+            <div id="map"></div>
+
+            <!-- กล่องควบคุมเนื้อหาและแชทด้านล่าง -->
+            <div class="app-content">
+                <div class="gps-status" id="gps-display">
+                    📍 ระบบกำลังค้นหาพิกัด GPS ของคุณ...
+                </div>
+
+                <div class="chat-box" id="chat-stream">
+                    <!-- ข้อความแชทเรียลไทม์จากระบบและเพื่อนจะเด้งตรงนี้ -->
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="message-text" placeholder="พิมพ์ข้อความหาเพื่อน...">
+                    <button class="btn-send" onclick="sendMessage()">✈</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 1. คลังห้องสมุดระบบคลาวด์ Firebase ของ Google (เวอร์ชันเชื่อมต่อง่าย) -->
+    <script src="https://gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- 2. Leaflet JS (ระบบดึงแผนที่วาดเส้นถนน) -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <!-- 3. ลิงก์เชื่อมโยงไปยังสคริปต์สมองกลหลักควบคุมระบบ -->
+    <script src="work.js"></script>
+</body>
+</html>
